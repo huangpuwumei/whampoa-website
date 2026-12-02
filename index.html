@@ -75,7 +75,7 @@ img{max-width:100%}
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 40px">
 <div><p style="margin: 0 0 10px; font-family: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0.2em; color: #F0A830">PRODUCTS</p>
 <h2 style="margin: 0; font-family: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif; font-size: 52px; font-weight: 700; line-height: 1">Stage machinery, DMX512 and CAN controlled</h2></div>
-<a href="products.html" style="font-weight: 600; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #F0A830; padding-bottom: 4px">All 11 products <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a href="products.html" style="font-weight: 600; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #F0A830; padding-bottom: 4px">All 25 products <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px">
 
@@ -292,11 +292,18 @@ document.addEventListener('click', function (e) {
   a.replaceWith(box);
 });
 
-document.getElementById('contact-form').addEventListener('submit', function (e) {
+var form = document.getElementById('contact-form');
+var q = new URLSearchParams(location.search), product = q.get('product'), model = q.get('model');
+if (product) {
+  form.message.value = 'I would like to ask about: ' + product + (model ? ' (' + model + ')' : '') + '\n\n';
+  setTimeout(function () { form.name.focus({ preventScroll: true }); }, 300);
+}
+form.addEventListener('submit', function (e) {
   e.preventDefault();
   var f = e.target;
   var body = 'Name: ' + f.name.value + '\nCompany: ' + f.company.value + '\nEmail / phone: ' + f.contact.value + '\n\n' + f.message.value;
-  location.href = 'mailto:gzwgwt@gmail.com?subject=' + encodeURIComponent('Website enquiry from ' + f.name.value) + '&body=' + encodeURIComponent(body);
+  var subject = product ? 'Product enquiry: ' + product + ' (from ' + f.name.value + ')' : 'Website enquiry from ' + f.name.value;
+  location.href = 'mailto:gzwgwt@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
 });
 </script>
 </body>
